@@ -33,6 +33,10 @@ model Chapter {
     chapterType        String
     chapterReleaseDate DateTime
     comments           Comment[]
+
+    // A chapter number is unique per type (Draft 1 and Release 1 can both exist).
+    // This lets the seed use upsert so it never creates duplicates.
+    @@unique([chapterType, chapterNumber])
 }
 
 model Comment {
