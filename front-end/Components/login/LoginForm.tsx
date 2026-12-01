@@ -123,63 +123,78 @@ const LoginForm: React.FC = () => {
 
     }
 
+    const formClass = "panel mx-auto flex w-full max-w-md flex-col p-8 max-lg:p-6";
+    const switchRow = "mt-6 flex items-center justify-center gap-3 border-t border-neutral-700 pt-6 text-sm text-neutral-300";
+    const switchButton = "font-semibold uppercase tracking-widest text-blue-400 transition-colors hover:text-white";
+
     return (
         <>
-        {isLogin && <div className="pt-44">
-            <form onSubmit={(e) => handleLogin(e)} className="flex flex-col justify-center text-center w-1/3 m-auto p-6 bg-black outline outline-white rounded-lg shadow-md max-lg:w-4/5">
-                <label className="mb-2 text-white">
+        {isLogin && <div className="w-full">
+            <form onSubmit={(e) => handleLogin(e)} className={formClass}>
+                <p className="eyebrow">Welcome back</p>
+                <h1 className="section-title mb-8 mt-2">Login</h1>
+                <label htmlFor="login-email" className="field-label">
                     Email
                 </label>
-                <input type="text" className="mb-4 p-2 rounded border border-gray-300" value={email} onChange={(e) => setEmail(e.target.value)}></input>
-                <label className="mb-2 text-white">
+                <input id="login-email" type="text" autoComplete="email" className="field mb-5" value={email} onChange={(e) => setEmail(e.target.value)}></input>
+                <label htmlFor="login-password" className="field-label">
                     Password
                 </label>
-                <input type="password" className="mb-4 p-2 rounded border border-gray-300" value={password} onChange={(e) => setPassword(e.target.value)}></input>
-                <button type='submit' className="p-2 bg-blue-800 text-white rounded hover:bg-blue-900">Login</button>
-                
-                <div className="flex gap-2 justify-center p-3">
-                    <p className="mt-auto ml-auto mb-auto mr-2 text-white">
+                <input id="login-password" type="password" autoComplete="current-password" className="field mb-6" value={password} onChange={(e) => setPassword(e.target.value)}></input>
+                <button type='submit' className="btn-primary">Login</button>
+
+                <div className="mt-4 space-y-1 text-sm" aria-live="polite">
+                    {emailError && <p className="text-red-400">{emailError}</p>}
+                    {passwordError && <p className="text-red-400">{passwordError}</p>}
+                    {status && <p className="text-green-400">{status}</p>}
+                </div>
+
+                <div className={switchRow}>
+                    <p>
                         Don't have an account?
                     </p>
-                    <button onClick={() => setIsLogin(false)} className="mt-auto ml-2 mr-auto mb-auto p-2 bg-blue-800 text-white rounded hover:bg-blue-900">
+                    <button onClick={() => setIsLogin(false)} className={switchButton}>
                         Register
                     </button>
                 </div>
-                {emailError && <p className="text-red-600">{emailError}</p>}
-                {passwordError && <p className="text-red-600">{passwordError}</p>}
-                {status && <p className="text-green-600 text-sm">{status}</p>}
             </form>
         </div>}
         
-        {!isLogin && <div className="pt-36">
+        {!isLogin && <div className="w-full">
             <form 
                 onSubmit={(e) => handleRegister(e)} 
-                className="flex flex-col justify-center text-center w-1/3 m-auto p-6 bg-black outline outline-white rounded-lg shadow-md max-lg:w-4/5">
-                <label className="mb-2 text-white">
+                className={formClass}>
+                <p className="eyebrow">New here</p>
+                <h1 className="section-title mb-8 mt-2">Register</h1>
+                <label htmlFor="register-username" className="field-label">
                     Username
                 </label>
-                <input type="text" className="mb-4 p-2 rounded border border-gray-300" value={username} onChange={(e) => setUsername(e.target.value)}></input>
-                <label className="mb-2 text-white">
+                <input id="register-username" type="text" autoComplete="username" className="field mb-5" value={username} onChange={(e) => setUsername(e.target.value)}></input>
+                <label htmlFor="register-email" className="field-label">
                     Email
                 </label>
-                <input type="text" className="mb-4 p-2 rounded border border-gray-300" value={email} onChange={(e) => setEmail(e.target.value)}></input>
-                <label className="mb-2 text-white">
+                <input id="register-email" type="text" autoComplete="email" className="field mb-5" value={email} onChange={(e) => setEmail(e.target.value)}></input>
+                <label htmlFor="register-password" className="field-label">
                     Password
                 </label>
-                <input type="password" className="mb-4 p-2 rounded border border-gray-300" value={password} onChange={(e) => setPassword(e.target.value)}></input>
-                <button type='submit' className="p-2 bg-blue-800 text-white rounded hover:bg-blue-900">Register</button>
-                <div className="flex gap-2 justify-center p-3">
-                    <p className="mt-auto ml-auto mb-auto mr-2 text-white">
+                <input id="register-password" type="password" autoComplete="new-password" className="field mb-6" value={password} onChange={(e) => setPassword(e.target.value)}></input>
+                <button type='submit' className="btn-primary">Register</button>
+
+                <div className="mt-4 space-y-1 text-sm" aria-live="polite">
+                    {usernameError && <p className="text-red-400">{usernameError}</p>}
+                    {emailError && <p className="text-red-400">{emailError}</p>}
+                    {passwordError && <p className="text-red-400">{passwordError}</p>}
+                    {status && <p className="text-green-400">{status}</p>}
+                </div>
+
+                <div className={switchRow}>
+                    <p>
                         Already have an account?
                     </p>
-                    <button onClick={() => setIsLogin(true)} className="mt-auto ml-2 mr-auto mb-auto p-2 bg-blue-800 text-white rounded hover:bg-blue-900">
+                    <button onClick={() => setIsLogin(true)} className={switchButton}>
                         Login
                     </button>
                 </div>
-                {usernameError && <p className="text-red-600">{usernameError}</p>}
-                {emailError && <p className="text-red-600">{emailError}</p>}
-                {passwordError && <p className="text-red-600">{passwordError}</p>}
-                {status && <p className="text-green-600 text-sm">{status}</p>}
             </form>
         </div>}
         </>

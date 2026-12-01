@@ -177,7 +177,7 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
       onSubmit={(e) => handleReplySubmit(e, parentId)}
     >
       <textarea
-        className="w-full resize-none rounded-md bg-blue-900 p-2 text-sm text-white placeholder-blue-400 border border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="field resize-none text-sm"
         rows={2}
         placeholder="Write a reply..."
         value={replyDrafts[parentId] ?? ""}
@@ -187,7 +187,7 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
       <div className="flex justify-end gap-2">
         <button
           type="button"
-          className="px-3 py-1 text-xs font-medium text-blue-300 hover:text-white transition"
+          className="px-3 py-1 text-xs font-semibold uppercase tracking-widest text-neutral-400 transition-colors hover:text-white"
           onClick={() => {
             setReplyingTo((current) => (current === parentId ? null : current));
           }}
@@ -196,7 +196,7 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
         </button>
         <button
           type="submit"
-          className="px-3 py-1 text-xs font-medium bg-blue-600 text-white rounded-md hover:bg-blue-500 transition"
+          className="btn-primary !px-3 !py-1 !text-xs"
         >
           Reply
         </button>
@@ -212,26 +212,26 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
 
     return (
       <li key={comment.id ?? comment.content} className="flex items-start gap-4">
-        <div className="h-10 w-10 flex-shrink-0 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-sm hover:opacity-90 transition">
+        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center bg-white text-sm font-bold text-black">
           {comment.user?.username?.charAt(0).toUpperCase() || "?"}
         </div>
 
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-sm font-semibold text-blue-300">
+            <span className="text-sm font-bold text-white">
               {comment.user?.username}
             </span>
-            <span className="text-xs text-blue-400">
+            <span className="text-xs text-neutral-400">
               {comment.createdAt && <DateConverter date={comment.createdAt} />}
             </span>
           </div>
-          <p className="text-sm text-white mb-2">{comment.content}</p>
+          <p className="break-words text-base text-neutral-200 mb-2">{comment.content}</p>
 
           {comment.id !== undefined && (
-            <div className="flex items-center gap-4 text-blue-400 text-xs">
+            <div className="flex items-center gap-4 text-xs text-neutral-400">
               <button
                 type="button"
-                className="hover:underline transition"
+                className="font-semibold uppercase tracking-widest transition-colors hover:text-white"
                 onClick={() => toggleReply(comment.id as number, comment.user?.username ?? null)}
               >
                 Reply
@@ -242,33 +242,33 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
           {comment.id !== undefined && replyingTo === comment.id && renderReplyForm(comment.id)}
 
           {replies.length > 0 && (
-            <div className="mt-4 pl-6 border-l border-blue-700">
+            <div className="mt-4 border-l border-neutral-700 pl-6 max-lg:pl-4">
               <ul className="space-y-4">
                 {visibleReplies.map((reply) => (
                   <li key={reply.id ?? reply.content} className="flex items-start gap-3">
-                    <div className="h-8 w-8 flex-shrink-0 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-xs hover:opacity-90 transition">
+                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center bg-white text-xs font-bold text-black">
                       {reply.user?.username?.charAt(0).toUpperCase() || "?"}
                     </div>
 
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1 flex-wrap">
-                        <span className="text-sm font-semibold text-blue-300">
+                        <span className="text-sm font-bold text-white">
                           {reply.user?.username}
                         </span>
-                        <span className="text-xs text-blue-400">
+                        <span className="text-xs text-neutral-400">
                           {reply.createdAt && <DateConverter date={reply.createdAt} />}
                         </span>
                         {reply.parentComment?.user?.username && (
-                          <span className="text-xs text-blue-500">
+                          <span className="text-xs text-neutral-500">
                             replying to @{reply.parentComment.user.username}
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-white mb-2">{reply.content}</p>
-                      <div className="flex items-center gap-4 text-blue-400 text-xs">
+                      <p className="break-words text-base text-neutral-200 mb-2">{reply.content}</p>
+                      <div className="flex items-center gap-4 text-xs text-neutral-400">
                         <button
                           type="button"
-                          className="hover:underline transition"
+                          className="font-semibold uppercase tracking-widest transition-colors hover:text-white"
                           onClick={() => toggleReply(reply.id as number, reply.user?.username ?? null)}
                         >
                           Reply
@@ -284,7 +284,7 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
               {hasMoreReplies && (
                 <button
                   type="button"
-                  className="mt-4 text-xs font-medium text-blue-300 hover:text-white transition"
+                  className="mt-4 text-xs font-semibold uppercase tracking-widest text-blue-400 transition-colors hover:text-white"
                   onClick={() => showMoreReplies(comment.id as number)}
                 >
                   Show more replies ({replies.length - visibleReplyCount} more)
@@ -298,13 +298,13 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl p-4">
-      <h3 className="text-xl font-bold text-white mb-6">Comments</h3>
+    <div className="mx-auto w-full max-w-2xl">
+      <h3 className="section-title !text-2xl mb-6">Comments</h3>
 
       {/* New Comment Form */}
       <form className="flex flex-col gap-4 mb-8" onSubmit={handleSubmit}>
         <textarea
-          className="w-full resize-none rounded-md bg-blue-900 p-3 text-sm text-white placeholder-blue-400 border border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="field resize-none text-sm"
           rows={3}
           placeholder="Add a comment..."
           value={newComment}
@@ -313,7 +313,7 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-4 py-1.5 text-sm font-medium bg-blue-600 text-white rounded-md hover:bg-blue-500 transition"
+            className="btn-primary"
           >
             Comment
           </button>
@@ -321,10 +321,10 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
       </form>
 
       {error && (
-        <p className="text-center text-red-500 mb-4">Failed to load comments</p>
+        <p className="text-center text-red-400 mb-4">Failed to load comments</p>
       )}
       {isLoading && (
-        <p className="text-center text-blue-300 mb-4">Loading comments...</p>
+        <p className="text-center text-neutral-400 mb-4">Loading comments...</p>
       )}
 
       {/* Comments List */}
@@ -334,12 +334,12 @@ const ChapterCommentSection: React.FC<Props> = ({ chapter }: Props) => {
             commentTree.map((comment) => renderComment(comment))
             ) : !isLoading ? (
             <li>
-                <p className="text-blue-300 italic">Be the first to comment!</p>
+                <p className="text-neutral-400 italic">Be the first to comment!</p>
             </li>
             ) : null}
         </ul>
         ) : (
-        <p className="text-center text-blue-300 mb-4">
+        <p className="text-center text-neutral-400 mb-4">
             Please log in to view and post comments.
         </p>
       )}

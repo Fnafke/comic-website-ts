@@ -14,7 +14,7 @@ const FadeInSection: React.FC<Props> = ({children, className = ""}: Props) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 entry.target.classList.add("opacity-100", "translate-y-0");
-                entry.target.classList.remove("opacity-0", "translate-y-10");
+                entry.target.classList.remove("opacity-0", "translate-y-4");
               }
             });
           },
@@ -31,7 +31,7 @@ const FadeInSection: React.FC<Props> = ({children, className = ""}: Props) => {
     return (
     <div
         ref={ref}
-        className={`opacity-0 translate-y-10 transition-all duration-700 ${className}`}
+        className={`opacity-0 translate-y-4 transition-all duration-500 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${className}`}
     >
         {children}
     </div>

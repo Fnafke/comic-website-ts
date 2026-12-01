@@ -43,11 +43,28 @@ const Countdown: React.FC<Props> = ({date, chapterNumber}: Props) => {
         calculateCountdown();
     }, [currenttime]);
 
-    return <>
-        <div className="text-white text-center font-noto-serif-jp text-6xl font-bold pt-6 max-lg:m-auto max-lg:pt-6">
-            Chapter {chapterNumber} releases in: {statusMessage? statusMessage : <p>{countdown.days}:{countdown.hours}:{countdown.minutes}:{countdown.seconds}</p>}
-        </div>
-    </>
+    const units = [
+        { label: "Days", value: countdown.days },
+        { label: "Hours", value: countdown.hours },
+        { label: "Minutes", value: countdown.minutes },
+        { label: "Seconds", value: countdown.seconds },
+    ];
+
+    return <section className="mx-auto w-full max-w-3xl px-6 pt-10 text-center max-lg:px-4 max-lg:pt-8" aria-label={`Chapter ${chapterNumber} countdown`}>
+        <p className="eyebrow">Chapter {chapterNumber} releases in</p>
+        {statusMessage ? (
+            <p className="mt-4 text-3xl font-black uppercase tracking-wide text-white max-lg:text-2xl">{statusMessage}</p>
+        ) : (
+            <div className="mt-4 grid grid-cols-4 border border-neutral-700 bg-black">
+                {units.map((unit, idx) => (
+                    <div key={unit.label} className={`px-2 py-4 max-lg:py-3 ${idx > 0 ? "border-l border-neutral-700" : ""}`}>
+                        <p className="text-5xl font-black tabular-nums leading-none text-white max-lg:text-3xl">{unit.value}</p>
+                        <p className="mt-2 text-xs uppercase tracking-[0.2em] text-neutral-400">{unit.label}</p>
+                    </div>
+                ))}
+            </div>
+        )}
+    </section>
 }
 
 export default Countdown;

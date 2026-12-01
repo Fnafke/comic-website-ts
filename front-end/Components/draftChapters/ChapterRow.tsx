@@ -16,10 +16,18 @@ export const ChapterRow = ({chapter, onClick,}: {chapter: Chapter; onClick: () =
 
   return (
     <div
-      className="flex items-center p-4 border-b border-gray-700 cursor-pointer hover:bg-gray-900 transition-all hover:-translate-x-2"
+      className="group flex cursor-pointer items-center gap-5 border-b border-l-2 border-neutral-800 border-l-transparent p-4 transition-colors last:border-b-0 hover:border-l-white hover:bg-neutral-900 max-lg:gap-3 max-lg:p-3"
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick();
+        }
+      }}
     >
-      <div className="relative max-lg:w-24 max-lg:h-16 shrink-0">
+      <div className="w-[180px] shrink-0 max-lg:w-28">
         {image ? (
           <img
             src={image.link}
@@ -27,19 +35,20 @@ export const ChapterRow = ({chapter, onClick,}: {chapter: Chapter; onClick: () =
             height={100}
             alt={chapter.chapterTitle}
             loading="lazy"
+            className="aspect-[9/5] w-full border border-neutral-700 object-cover"
           />
         ) : (
-          <div className="flex h-[100px] w-[180px] items-center justify-center bg-gray-800 text-xs text-gray-400">
+          <div className="flex aspect-[9/5] w-full items-center justify-center border border-neutral-700 bg-neutral-900 text-xs text-neutral-400">
             No cover image
           </div>
         )}
       </div>
-      <div className="ml-4">
-        <p className="text-lg font-bold">#{chapter.chapterNumber}</p>
-        <p className="text-sm text-gray-400">
-          Chapter {chapter.chapterNumber}: {chapter.chapterTitle}
+      <div className="min-w-0">
+        <p className="eyebrow">Chapter {chapter.chapterNumber}</p>
+        <p className="mt-1 text-xl font-bold leading-snug text-white max-lg:text-base">
+          {chapter.chapterTitle}
         </p>
-        <p className="text-xs text-gray-500">
+        <p className="mt-1 text-sm text-neutral-400">
           <DateConverter date={chapter.chapterReleaseDate} />
         </p>
       </div>

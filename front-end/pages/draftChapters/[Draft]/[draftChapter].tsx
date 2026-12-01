@@ -2,8 +2,6 @@ import SingleChapterOverview from "@/Components/draftChapters/SingleChapterOverv
 import Footer from "@/Components/Footer";
 import Header from "@/Components/Header";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
-import useInterval from "use-interval";
 
 const draftChapterPage: React.FC = () => {
     const router = useRouter();
@@ -13,8 +11,12 @@ const draftChapterPage: React.FC = () => {
     return <>
         <title>Draft Chapters | Subvero</title>
         <Header/>
-        <h1 className="text-center text-red-600 text-2xl font-noto-serif-jp font-bold p-5">THE DRAFT CHAPTERS ARE READ FROM LEFT TO RIGHT!</h1>
-        {Draft && draftChapter && <SingleChapterOverview chapterType={Draft as string} chapterNumber={parseInt(draftChapter as string)}/>}
+        <main className="page">
+            <p className="mx-auto mb-10 w-full max-w-[700px] border border-neutral-500 bg-black px-4 py-3 text-center text-sm font-semibold uppercase tracking-[0.2em] text-white">
+                The draft chapters are read from left to right
+            </p>
+            {Draft && draftChapter && <SingleChapterOverview chapterType={Draft as string} chapterNumber={parseInt(draftChapter as string)}/>}
+        </main>
         <Footer/>
     </>
 }

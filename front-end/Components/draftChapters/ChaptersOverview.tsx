@@ -30,13 +30,13 @@ const ChaptersOverview: React.FC<Props> = ({ chapterType }: Props) => {
   });
 
   return (
-    <div className="bg-black text-white p-4 w-4/6 m-auto rounded-lg max-lg:w-11/12">
-      <h2 className="text-lg font-bold mb-4">CHAPTER LIST</h2>
+    <section className="panel mx-auto mt-10 w-full max-w-4xl">
+      <h2 className="eyebrow border-b border-neutral-700 px-5 py-4">Chapter list</h2>
       {errorChapters && (
-        <p className="text-center text-red-500 mt-4">Failed to load chapters</p>
+        <p className="p-6 text-center text-red-400">Failed to load chapters</p>
       )}
       {isLoadingChapters && (
-        <p className="text-center text-gray-400 mt-4">Loading...</p>
+        <p className="p-6 text-center text-neutral-400">Loading...</p>
       )}
       {dataChapters && (
         <div>
@@ -52,11 +52,11 @@ const ChaptersOverview: React.FC<Props> = ({ chapterType }: Props) => {
                 />
               ))
           ) : (
-            <p className="text-center text-gray-400 mt-4">No chapters found.</p>
+            <p className="p-6 text-center text-neutral-400">No chapters found.</p>
           )}
         </div>
       )}
-    </div>
+    </section>
   );
 };
 

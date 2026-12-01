@@ -1,17 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
-
-
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
 :root {
-    @apply bg-[url(../public/images/homepage/background-image-2.png)] bg-cover;
-    background-color: black
+    color-scheme: dark;
+
+    /* Background chevron (recreation of background-image-2.png).
+       --stripe-slope: rise per px of the arms (about 28.6 degrees)
+       --stripe-t:     vertical thickness of the band
+       --stripe-cy:    vertical position of the point of the "<"      */
+    --bg: #000000;
+    --stripe: #333333;
+    --stripe-slope: 0.5455;
+    --stripe-t: clamp(80px, 11vw, 220px);
+    --stripe-cy: 50vh;
 }
 
-html, body {
-    @apply h-full w-full m-0 p-0 ;
-  }
+html {
+    background: var(--bg);
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    @apply font-noto-serif-jp text-neutral-200 antialiased;
+    font-weight: 400;
+    line-height: 1.75;
+}
+
+/* Page layout: sidebar offset on desktop, footer pinned to the bottom */
+#__next {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+    #__next {
+        padding-left: 5rem; /* width of the sidebar bar */
+    }
+}
+
+/* The background: a fixed layer, so it never repeats or stretches.
+   Pure CSS, no image and no gradient. The shape is a "<" whose point sits on
+   the left edge of the screen and whose arms run off the right side. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--stripe);
+    clip-path: polygon(
+        calc(var(--stripe-t) * -0.9166) var(--stripe-cy),
+        100vw calc(var(--stripe-cy) - var(--stripe-slope) * 100vw - var(--stripe-t) / 2),
+        100vw calc(var(--stripe-cy) - var(--stripe-slope) * 100vw + var(--stripe-t) / 2),
+        calc(var(--stripe-t) * 0.9166) var(--stripe-cy),
+        100vw calc(var(--stripe-cy) + var(--stripe-slope) * 100vw - var(--stripe-t) / 2),
+        100vw calc(var(--stripe-cy) + var(--stripe-slope) * 100vw + var(--stripe-t) / 2)
+    );
+}
+
+::selection {
+    background: #ffffff;
+    color: #000000;
+}
+
+:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------
+   Shared building blocks
+------------------------------------------------------------------- */
+@layer components {
+    .page {
+        @apply mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-16 pt-12 max-lg:px-4 max-lg:pt-8;
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400;
+    }
+
+    .page-title {
+        @apply text-4xl font-black uppercase tracking-wide text-white max-lg:text-3xl;
+    }
+
+    .section-title {
+        @apply text-3xl font-black uppercase tracking-wide text-white max-lg:text-2xl;
+    }
+
+    .prose-block {
+        @apply max-w-3xl text-lg leading-loose text-neutral-200 max-lg:text-base;
+    }
+
+    .panel {
+        @apply border border-neutral-700 bg-black;
+    }
+
+    .link {
+        @apply text-blue-400 underline decoration-blue-400/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center border px-5 py-2 text-sm font-semibold uppercase tracking-widest transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply btn border-blue-700 bg-blue-700 text-white hover:border-blue-500 hover:bg-blue-600;
+    }
+
+    .btn-outline {
+        @apply btn border-neutral-500 bg-transparent text-white hover:border-white hover:bg-white hover:text-black;
+    }
+
+    .field-label {
+        @apply mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400;
+    }
+
+    .field {
+        @apply w-full border border-neutral-600 bg-black px-3 py-2 text-base text-white placeholder-neutral-500 transition-colors focus:border-white focus:outline-none;
+    }
+}

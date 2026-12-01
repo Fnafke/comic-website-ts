@@ -62,46 +62,35 @@ const SingleChapterOverview: React.FC<Props> = ({chapterNumber, chapterType}: Pr
     }
 
     return <>
-        <h1 className="text-center text-white text-4xl font-noto-serif-jp font-bold p-5">Chapter {chapter?.chapterNumber}</h1>
-        <p className="text-center text-white text-3xl font-noto-serif-jp pb-5">{chapter?.chapterTitle}</p>
-        <h2 className="text-center text-white text-2xl font-noto-serif-jp font-bold">Chapter Description:</h2>
-        <p className="text-center text-white text-l font-noto-serif-jp pb-5 w-5/6 break-words m-auto">{chapter?.chapterDescription}</p>
-        <table className="m-auto">
-            <thead>
-                <tr>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                {images.length > 0 ? images.map((image, idx) => (
-                    <tr key={idx}>
-                        <td className="pb-5">
-                            <img src={image.link} width={700} alt="" loading="lazy" />
-                        </td>
-                    </tr>
-                )) : (
-                    <tr>
-                        <td className="py-10 text-center text-gray-400">
-                            Images are temporarily unavailable.
-                        </td>
-                    </tr>
-                )}
-            </tbody>
-
-        </table>
-        <div className="flex justify-center text-white gap-52 p-10">
-            {chapterNumber != 1 && <button className="bg-blue-900 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full shadow-lg transition duration-300 ease-in-out transform hover:scale-105"
+        <header className="mx-auto w-full max-w-[700px] text-center">
+            <p className="eyebrow">Chapter {chapter?.chapterNumber}</p>
+            <h1 className="page-title mt-3 normal-case">{chapter?.chapterTitle}</h1>
+            <p className="panel mt-8 p-5 text-left text-base leading-loose text-neutral-200 break-words">{chapter?.chapterDescription}</p>
+        </header>
+        <div className="mx-auto mt-10 flex w-full max-w-[700px] flex-col gap-4">
+            {images.length > 0 ? images.map((image, idx) => (
+                <img key={idx} src={image.link} width={700} alt="" loading="lazy" className="h-auto w-full max-w-full" />
+            )) : (
+                <p className="py-10 text-center text-neutral-400">
+                    Images are temporarily unavailable.
+                </p>
+            )}
+        </div>
+        <div className="mx-auto mt-10 flex w-full max-w-[700px] items-center justify-between gap-4">
+            {chapterNumber != 1 && <button className="btn-outline"
             onClick={sendPrevious}
             >
                 Previous Chapter
             </button>}
-            {!isLatest && <button className="bg-blue-900 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full shadow-lg transition duration-300 ease-in-out transform hover:scale-105"
+            {!isLatest && <button className="btn-outline ml-auto"
             onClick={sendNext}
             >
                 Next Chapter
             </button>}
         </div>
-        {chapter ? <ChapterCommentSection chapter={chapter}/> : <p className="text-red-500 text-center" >Could not load comment section due to an error...</p>}
+        <div className="mt-12 border-t border-neutral-700 pt-10">
+            {chapter ? <ChapterCommentSection chapter={chapter}/> : <p className="text-center text-red-400">Could not load comment section due to an error...</p>}
+        </div>
     </>
 }
 

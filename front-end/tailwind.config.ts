@@ -14,8 +14,6 @@ export default {
       },
       fontFamily: {
         'noto-serif-jp': ['Noto Serif JP', 'serif'],
-        abril: ['Abril Fatface', 'serif'],
-        ubuntu: ['Ubuntu', 'sans-serif'],
       }
     },
   },

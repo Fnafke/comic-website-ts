@@ -7,7 +7,9 @@ const LoginPage: React.FC = () => {
         <>
         <title>Login | Subvero</title>
         <Header/>
-        <LoginForm/>
+        <main className="page justify-center">
+            <LoginForm/>
+        </main>
         <Footer/>
         </>
     );
