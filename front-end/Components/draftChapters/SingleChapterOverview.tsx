@@ -3,6 +3,7 @@ import { Chapter, ImgurImage, ImgurResponse } from "@/types";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import ChapterCommentSection from "./ChapterCommentSection";
+import Link from "next/link";
 
 type Props = {
     chapterType: string;
@@ -61,13 +62,32 @@ const SingleChapterOverview: React.FC<Props> = ({chapterNumber, chapterType}: Pr
         });
     }
 
+    const listPath = chapterType === 'Draft' ? '/draftChapters' : '/finalChapters';
+
     return <>
-        <header className="mx-auto w-full max-w-[700px] text-center">
+        <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-[700px] text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+            <Link href={listPath} className="transition-colors hover:text-white">{chapterType} chapters</Link>
+            <span aria-hidden className="px-2">/</span>
+            <span className="text-white">Chapter {chapterNumber}</span>
+        </nav>
+        <header className="mx-auto mt-6 w-full max-w-[700px]">
             <p className="eyebrow">Chapter {chapter?.chapterNumber}</p>
             <h1 className="page-title mt-3 normal-case">{chapter?.chapterTitle}</h1>
-            <p className="panel mt-8 p-5 text-left text-base leading-loose text-neutral-200 break-words">{chapter?.chapterDescription}</p>
+            <p className="panel mt-6 p-5 text-base leading-loose text-neutral-200 break-words">{chapter?.chapterDescription}</p>
         </header>
-        <div className="mx-auto mt-10 flex w-full max-w-[700px] flex-col gap-4">
+
+        {/* Reader bar: stays on screen while scrolling through the pages */}
+        <div className="sticky top-0 z-30 mx-auto mt-10 flex w-full max-w-[700px] items-center justify-between gap-3 border border-neutral-700 bg-black px-3 py-2">
+            <button className="btn-outline !px-3 !py-1 !text-xs" onClick={sendPrevious} disabled={chapterNumber == 1}>
+                ← Prev
+            </button>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Chapter {chapterNumber}</p>
+            <button className="btn-outline !px-3 !py-1 !text-xs" onClick={sendNext} disabled={isLatest}>
+                Next →
+            </button>
+        </div>
+
+        <div className="mx-auto mt-4 flex w-full max-w-[700px] flex-col gap-3">
             {images.length > 0 ? images.map((image, idx) => (
                 <img key={idx} src={image.link} width={700} alt="" loading="lazy" className="h-auto w-full max-w-full" />
             )) : (

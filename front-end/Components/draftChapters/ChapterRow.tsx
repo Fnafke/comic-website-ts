@@ -1,22 +1,13 @@
-import useSWRImmutable from "swr/immutable";
 import DateConverter from "./DateConverter";
-import { Chapter, ImgurImage, ImgurResponse } from "@/types";
-import ChapterService from "@/services/ChapterService";
+import { Chapter } from "@/types";
+import { isNewChapter, useChapterCover } from "./chapterHelpers";
 
 export const ChapterRow = ({chapter, onClick,}: {chapter: Chapter; onClick: () => void;}) => {
-  const { data: image } = useSWRImmutable(
-    chapter.chapterCoverHash ? `cover-${chapter.chapterCoverHash}` : null,
-    async () => {
-      const response: ImgurResponse = await ChapterService.fetchImages(
-        chapter.chapterCoverHash
-      );
-      return response.data[0] ?? null;
-    }
-  );
+  const image = useChapterCover(chapter);
 
   return (
     <div
-      className="group flex cursor-pointer items-center gap-5 border-b border-l-2 border-neutral-800 border-l-transparent p-4 transition-colors last:border-b-0 hover:border-l-white hover:bg-neutral-900 max-lg:gap-3 max-lg:p-3"
+      className="group flex cursor-pointer items-center gap-4 border-b border-l-2 border-neutral-800 border-l-transparent px-4 py-3 transition-colors last:border-b-0 hover:border-l-white hover:bg-neutral-900 max-lg:gap-3 max-lg:px-3"
       onClick={onClick}
       role="button"
       tabIndex={0}
@@ -27,7 +18,7 @@ export const ChapterRow = ({chapter, onClick,}: {chapter: Chapter; onClick: () =
         }
       }}
     >
-      <div className="w-[180px] shrink-0 max-lg:w-28">
+      <div className="relative w-36 shrink-0 max-lg:w-24">
         {image ? (
           <img
             src={image.link}
@@ -42,16 +33,22 @@ export const ChapterRow = ({chapter, onClick,}: {chapter: Chapter; onClick: () =
             No cover image
           </div>
         )}
+        <span className="tag-angled absolute bottom-0 left-0 bg-white py-0.5 pl-2 pr-4 text-xs font-bold text-black">
+          Ch. {chapter.chapterNumber}
+        </span>
       </div>
-      <div className="min-w-0">
-        <p className="eyebrow">Chapter {chapter.chapterNumber}</p>
-        <p className="mt-1 text-xl font-bold leading-snug text-white max-lg:text-base">
-          {chapter.chapterTitle}
-        </p>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2">
+          <p className="line-clamp-2 text-lg font-bold leading-snug text-white max-lg:text-base">
+            {chapter.chapterTitle}
+          </p>
+          {isNewChapter(chapter.chapterReleaseDate) && <span className="badge-new shrink-0">New</span>}
+        </div>
         <p className="mt-1 text-sm text-neutral-400">
           <DateConverter date={chapter.chapterReleaseDate} />
         </p>
       </div>
+      <span aria-hidden className="text-2xl text-neutral-500 transition-colors group-hover:text-white">›</span>
     </div>
   );
 };
