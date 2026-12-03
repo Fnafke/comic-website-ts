@@ -1,6 +1,7 @@
 import Footer from "@/Components/Footer";
 import Header from "@/Components/Header";
 import Countdown from "@/Components/homepage/Countdown";
+import { NEXT_CHAPTER_RELEASE } from "@/config/release";
 import Link from "next/link";
 
 const charactersPage: React.FC = () => {
@@ -8,7 +9,7 @@ const charactersPage: React.FC = () => {
     return <>
         <title>Characters | Subvero</title>
         <Header/>
-        <Countdown chapterNumber={1} date={new Date(2027, 6, 7, 0, 0, 0)}/>
+        <Countdown chapterNumber={NEXT_CHAPTER_RELEASE.chapterNumber} date={NEXT_CHAPTER_RELEASE.date}/>
         <main className="page">
             <div className="mx-auto w-full max-w-4xl">
                 <p className="eyebrow">Subvero</p>

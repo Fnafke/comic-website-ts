@@ -4,12 +4,13 @@ import Header from "@/Components/Header";
 import Countdown from "@/Components/homepage/Countdown";
 import LatestChapters from "@/Components/draftChapters/LatestChapters";
 import Link from "next/link";
+import { NEXT_CHAPTER_RELEASE } from "@/config/release";
 
 const HomePage = () => {
   return <>
     <title>Introduction | Subvero</title>
     <Header/>
-    <Countdown chapterNumber={1} date={new Date(2027, 6, 7, 0, 0, 0)}/>
+    <Countdown chapterNumber={NEXT_CHAPTER_RELEASE.chapterNumber} date={NEXT_CHAPTER_RELEASE.date}/>
     <main className="page">
       <FadeInSection>
         <section className="max-w-3xl">
