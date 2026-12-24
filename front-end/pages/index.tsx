@@ -5,10 +5,11 @@ import Countdown from "@/Components/homepage/Countdown";
 import LatestChapters from "@/Components/draftChapters/LatestChapters";
 import Link from "next/link";
 import { NEXT_CHAPTER_RELEASE } from "@/config/release";
+import Seo from "@/Components/SEO";
 
 const HomePage = () => {
   return <>
-    <title>Introduction | Subvero</title>
+    <Seo title="Introduction | Subvero" description="Subvero is a comic about tragedy, revenge and hatred." />
     <Header/>
     <Countdown chapterNumber={NEXT_CHAPTER_RELEASE.chapterNumber} date={NEXT_CHAPTER_RELEASE.date}/>
     <main className="page">

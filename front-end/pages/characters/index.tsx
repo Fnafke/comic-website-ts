@@ -1,13 +1,14 @@
 import Footer from "@/Components/Footer";
 import Header from "@/Components/Header";
 import Countdown from "@/Components/homepage/Countdown";
+import Seo from "@/Components/SEO";
 import { NEXT_CHAPTER_RELEASE } from "@/config/release";
 import Link from "next/link";
 
 const charactersPage: React.FC = () => {
 
     return <>
-        <title>Characters | Subvero</title>
+        <Seo title="Characters | Subvero" description="The characters of Subvero." />
         <Header/>
         <Countdown chapterNumber={NEXT_CHAPTER_RELEASE.chapterNumber} date={NEXT_CHAPTER_RELEASE.date}/>
         <main className="page">

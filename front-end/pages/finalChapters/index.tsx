@@ -2,13 +2,14 @@ import ChaptersOverview from "@/Components/draftChapters/ChaptersOverview";
 import Footer from "@/Components/Footer";
 import Header from "@/Components/Header";
 import Countdown from "@/Components/homepage/Countdown";
+import Seo from "@/Components/SEO";
 import { NEXT_CHAPTER_RELEASE } from "@/config/release";
 import Link from "next/link";
 
 const finalChaptersPage: React.FC = () => {
 
     return <>
-        <title>Final Chapters | Subvero</title>
+        <Seo title="Final Chapters | Subvero" description="The rewritten chapters of Subvero." />
         <Header/>
         <Countdown chapterNumber={NEXT_CHAPTER_RELEASE.chapterNumber} date={NEXT_CHAPTER_RELEASE.date}/>
         <main className="page">
