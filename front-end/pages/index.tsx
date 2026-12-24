@@ -5,7 +5,7 @@ import Countdown from "@/Components/homepage/Countdown";
 import LatestChapters from "@/Components/draftChapters/LatestChapters";
 import Link from "next/link";
 import { NEXT_CHAPTER_RELEASE } from "@/config/release";
-import Seo from "@/Components/SEO";
+import Seo from "@/Components/Seo";
 
 const HomePage = () => {
   return <>

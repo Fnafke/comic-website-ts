@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import ChapterCommentSection from "./ChapterCommentSection";
 import Link from "next/link";
-import Seo from "@/Components/SEO";
+import Seo from "@/Components/Seo";
 
 type Props = {
     chapterType: string;

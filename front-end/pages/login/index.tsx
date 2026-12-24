@@ -1,7 +1,7 @@
 import Footer from "@/Components/Footer";
 import Header from "@/Components/Header";
 import LoginForm from "@/Components/login/LoginForm";
-import Seo from "@/Components/SEO";
+import Seo from "@/Components/Seo";
 
 const LoginPage: React.FC = () => {
     return (

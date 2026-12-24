@@ -2,7 +2,7 @@ import ChaptersOverview from "@/Components/draftChapters/ChaptersOverview";
 import Footer from "@/Components/Footer";
 import Header from "@/Components/Header";
 import Countdown from "@/Components/homepage/Countdown";
-import Seo from "@/Components/SEO";
+import Seo from "@/Components/Seo";
 import { NEXT_CHAPTER_RELEASE } from "@/config/release";
 
 const draftChaptersPage: React.FC = () => {
