@@ -9,10 +9,11 @@ type Props = {
     chapterType: string;
     chapterNumber: number;
     title: string;
+    description: string | null;
     cover: string | null;
 };
 
-const DraftChapterPage = ({ chapterType, chapterNumber, title, cover }: Props) => (
+const DraftChapterPage = ({ chapterType, chapterNumber, title, description, cover }: Props) => (
     <>
         <Header />
         <main className="page">
@@ -23,6 +24,7 @@ const DraftChapterPage = ({ chapterType, chapterNumber, title, cover }: Props) =
                 chapterType={chapterType}
                 chapterNumber={chapterNumber}
                 title={title}
+                description={description}
                 cover={cover}
             />
         </main>
@@ -48,6 +50,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
         chapterType,
         chapterNumber,
         title: `Chapter ${chapterNumber} | Subvero`,
+        description: null,
         cover: null,
     };
 
@@ -62,6 +65,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
 
         if (chapter.chapterTitle) {
             props.title = `Chapter ${chapterNumber}: ${chapter.chapterTitle} | Subvero`;
+            props.description = chapter.chapterDescription;
 
             const images = await ChapterService.fetchImages(chapter.chapterCoverHash);
             props.cover = images.data?.[0]?.link ?? null;

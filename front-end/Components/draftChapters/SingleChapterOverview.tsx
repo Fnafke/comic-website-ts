@@ -10,10 +10,11 @@ type Props = {
     chapterType: string;
     chapterNumber: number;
     title: string;
+    description: string | null;
     cover: string | null;
 }
 
-const SingleChapterOverview: React.FC<Props> = ({chapterNumber, chapterType, title, cover}: Props) => {
+const SingleChapterOverview: React.FC<Props> = ({chapterNumber, chapterType, title, cover, description}: Props) => {
     const router = useRouter();
 
     const [chapter, setChapter] = useState<Chapter>();
@@ -68,7 +69,7 @@ const SingleChapterOverview: React.FC<Props> = ({chapterNumber, chapterType, tit
     const listPath = chapterType === 'Draft' ? '/draftChapters' : '/finalChapters';
 
     return <>
-        <Seo title={title} image={cover ?? undefined} />
+        <Seo title={title} image={cover ?? undefined} description={description ?? undefined} />
         <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-[700px] text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
             <Link href={listPath} className="transition-colors hover:text-white">{chapterType} chapters</Link>
             <span aria-hidden className="px-2">/</span>
