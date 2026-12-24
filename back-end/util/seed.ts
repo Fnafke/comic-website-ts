@@ -349,6 +349,15 @@ const chapters = [
         chapterType: 'Draft',
         chapterReleaseDate: '2025-08-15',
     },
+    {
+        chapterNumber: 39,
+        chapterCoverHash: 'HxeF7Ju',
+        chapterTitle: "Love Light's Gluttony 2",
+        chapterDescription: "Yamamoto is trapped inside Liltotto's domain, Love Light's Gluttony, and faces against its sure-hit effect, Battle Cast Alpha Skarner. Skarner is tougher than it looks, will Yamamoto find a way to defeat it?",
+        chapterImagesHash: '9inoBIL',
+        chapterType: 'Draft',
+        chapterReleaseDate: '2026-12-24',
+    },
 ];
 
 const main = async () => {
